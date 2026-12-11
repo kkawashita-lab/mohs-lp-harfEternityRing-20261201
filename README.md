@@ -17,5 +17,5 @@ CTA帯の画像（`sale-cta-v2.webp`）にある「限定10点」は画像内の
 - 本番の静的ファイルは4時間キャッシュされるため、差し替え時はファイル名を必ず新しくする（例：`fv-main-v7`、`sale-cta-v3`）。
 - 画像は 1230px 版と 750px 版（`cwebp -q 80 -resize 750 0`）の両方を作り、`srcset` も合わせて書き換える。
 - FV動画は `ffmpeg -i 元.mp4 -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -an -movflags +faststart fv-main-vN.mp4` で変換し、1コマ目を下敷き画像（`fv-main-vN.webp` / `-750.webp`）にする。
-- CTAボタン画像は `makuake-btn.webp`（936×128）/ `makuake-btn-468.webp`。位置は CSS の `.hero-banner .buy-cta{top:…cqw}` と `.sale-banner .buy-cta{top:…cqw}` で、値は「画像上のボタン上端px ÷ 1230 × 100」。
+- CTAボタン画像は `makuake-btn-v2.webp`（936×128、「購入ページへ」）/ `makuake-btn-v2-468.webp`。FVのボタンだけ幅90%・高さ15cqwに広げ、上下の余白はボタン画像の地色 `#d4af6a` で塗っているので、画像を差し替えるときは地色も合わせる。位置は CSS の `.hero-banner .buy-cta{top:…cqw}` と `.sale-banner .buy-cta{top:…cqw}` で、値は「画像上のボタン上端px ÷ 1230 × 100」。
 - 右端の追従ボタン（`.buy-float`）のロゴは `makuake-mark.webp` / `makuake-wordmark.webp`（CTAボタン画像から切り出し）。背景色 `#d4af6a`・文字色 `#fbf7f0` はCTAボタン画像の色。

@@ -10,14 +10,11 @@ mohsの20261201から開始するmakuakeのLP
 
 ## 早割の残り本数の更新
 
-`half-eternity-makuake/index.html` の3行目 `<script>const HAYAWARI_LEFT = 10;</script>` の数字を変える。0 にすると帯の「残り◯本」が「早割は完売しました」に変わる。
+`half-eternity-makuake/index.html` の3行目 `<script>const HAYAWARI_LEFT = 10;</script>` の数字を変える。画面下の追従バーの「残り◯本」に反映され、0 にすると「Makuakeで購入する」に変わる。CTA帯の画像（`sale-cta-v2.webp`）にある「限定10点」は画像内の文字なので、変える場合は画像を作り直す。
 
-## FV画像（fv-main-v6）の差し替え手順
+## FV・CTA画像の差し替え手順
 
-現在 `div.hero-banner` は `class="hero-banner is-hidden"` で非表示にしている。新FV画像が届いたら：
-
-1. `/assets/fv-main-v6.webp`（1230×2186）と `/assets/fv-main-v6-750.webp`（750幅、`cwebp -q 80 -resize 750 0`）を作成して配置する。キャッシュ対策のためファイル名は必ず新しくする。
-2. `half-eternity-makuake/index.html` の hero-banner 内の img の `src`・`srcset` を `fv-main-v6.webp` / `fv-main-v6-750.webp` に変え、alt を新画像の内容に合わせる。
-3. 同じ img を `loading="lazy"` から `loading="eager" fetchpriority="high"` に戻す（非表示中の無駄な読み込みを避けるため lazy にしている）。
-4. FVを静止画のみにする場合は `<video class="hero-video" …>` を削除する。動画を使う場合は `data-hero-src` を新しい動画に変える（hero-banner が非表示のあいだは動画を読み込まない）。
-5. `is-hidden` を外して表示する。main 先頭の価格帯（`data-cta-position="fv_band"`）を残すかはFVのデザインに合わせて判断する。
+- 本番の静的ファイルは4時間キャッシュされるため、差し替え時はファイル名を必ず新しくする（例：`fv-main-v7`、`sale-cta-v3`）。
+- 画像は 1230px 版と 750px 版（`cwebp -q 80 -resize 750 0`）の両方を作り、`srcset` も合わせて書き換える。
+- FV動画は `ffmpeg -i 元.mp4 -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -an -movflags +faststart fv-main-vN.mp4` で変換し、1コマ目を下敷き画像（`fv-main-vN.webp` / `-750.webp`）にする。
+- CTAボタン画像は `makuake-btn.webp`（936×128）/ `makuake-btn-468.webp`。位置は CSS の `.hero-banner .buy-cta{top:…cqw}` と `.sale-banner .buy-cta{top:…cqw}` で、値は「画像上のボタン上端px ÷ 1230 × 100」。
